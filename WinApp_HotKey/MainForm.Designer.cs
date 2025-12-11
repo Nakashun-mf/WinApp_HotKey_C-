@@ -17,7 +17,7 @@ partial class MainForm
     private Button btnRemove = null!;
     private Button btnSave = null!;
     private Button btnReload = null!;
-    private CheckBox chkHotkeysEnabled = null!;
+    private Button btnToggleHotkeys = null!;
     private Label lblStatus = null!;
     private NotifyIcon trayIcon = null!;
     private ContextMenuStrip trayMenu = null!;
@@ -52,7 +52,6 @@ partial class MainForm
         this.btnRemove = new Button();
         this.btnSave = new Button();
         this.btnReload = new Button();
-        this.chkHotkeysEnabled = new CheckBox();
         this.lblStatus = new Label();
         this.trayIcon = new NotifyIcon(this.components);
         this.trayMenu = new ContextMenuStrip(this.components);
@@ -153,21 +152,21 @@ partial class MainForm
         this.btnReload.Location = new Point(638, 404);
         this.btnReload.Name = "btnReload";
         this.btnReload.Size = new Size(98, 28);
-        this.btnReload.TabIndex = 5;
+        this.btnReload.TabIndex = 6;
         this.btnReload.Text = "再読込";
         this.btnReload.UseVisualStyleBackColor = true;
         this.btnReload.Click += new EventHandler(this.btnReload_Click);
         // 
-        // chkHotkeysEnabled
+        // btnToggleHotkeys
         // 
-        this.chkHotkeysEnabled.AutoSize = true;
-        this.chkHotkeysEnabled.Location = new Point(16, 16);
-        this.chkHotkeysEnabled.Name = "chkHotkeysEnabled";
-        this.chkHotkeysEnabled.Size = new Size(165, 19);
-        this.chkHotkeysEnabled.TabIndex = 6;
-        this.chkHotkeysEnabled.Text = "ホットキーを有効にする";
-        this.chkHotkeysEnabled.UseVisualStyleBackColor = true;
-        this.chkHotkeysEnabled.CheckedChanged += new EventHandler(this.chkHotkeysEnabled_CheckedChanged);
+        this.btnToggleHotkeys.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        this.btnToggleHotkeys.Location = new Point(436, 404);
+        this.btnToggleHotkeys.Name = "btnToggleHotkeys";
+        this.btnToggleHotkeys.Size = new Size(100, 28);
+        this.btnToggleHotkeys.TabIndex = 5;
+        this.btnToggleHotkeys.Text = "停止";
+        this.btnToggleHotkeys.UseVisualStyleBackColor = true;
+        this.btnToggleHotkeys.Click += new EventHandler(this.btnToggleHotkeys_Click);
         // 
         // lblStatus
         // 
@@ -230,7 +229,6 @@ partial class MainForm
         this.headerPanel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         this.headerPanel.BackColor = Color.FromArgb(245, 245, 245);
         this.headerPanel.Controls.Add(this.lblTitle);
-        this.headerPanel.Controls.Add(this.chkHotkeysEnabled);
         this.headerPanel.Location = new Point(0, 0);
         this.headerPanel.Name = "headerPanel";
         this.headerPanel.Size = new Size(752, 56);
@@ -256,6 +254,7 @@ partial class MainForm
         this.Controls.Add(this.headerPanel);
         this.Controls.Add(this.footerPanel);
         this.Controls.Add(this.btnReload);
+        this.Controls.Add(this.btnToggleHotkeys);
         this.Controls.Add(this.btnSave);
         this.Controls.Add(this.btnRemove);
         this.Controls.Add(this.btnEdit);

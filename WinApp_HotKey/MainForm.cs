@@ -12,6 +12,17 @@ public partial class MainForm : Form
     private readonly HotkeyExecutionService _executionService = new();
     private AppSettings _settings = new();
     private bool _isBindingList;
+    private bool HotkeysEnabled
+    {
+        get => _settings.HotkeysEnabled;
+        set
+        {
+            _settings.HotkeysEnabled = value;
+            ApplyHotkeys();
+            SaveSettings();
+            UpdateToggleButtonText();
+        }
+    }
 
     public MainForm()
     {
@@ -50,13 +61,13 @@ public partial class MainForm : Form
     private void BindToUi()
     {
         _isBindingList = true;
-        chkHotkeysEnabled.Checked = _settings.HotkeysEnabled;
         listHotkeys.Items.Clear();
         foreach (var hk in _settings.Hotkeys)
         {
             listHotkeys.Items.Add(CreateListItem(hk));
         }
         _isBindingList = false;
+        UpdateToggleButtonText();
     }
 
     private ListViewItem CreateListItem(HotkeySetting hk)
@@ -162,13 +173,6 @@ public partial class MainForm : Form
         ShowStatus("設定を再読込しました", false);
     }
 
-    private void chkHotkeysEnabled_CheckedChanged(object sender, EventArgs e)
-    {
-        _settings.HotkeysEnabled = chkHotkeysEnabled.Checked;
-        ApplyHotkeys();
-        SaveSettings();
-    }
-
     private HotkeySetting? GetSelectedHotkey()
     {
         if (listHotkeys.SelectedItems.Count == 0) return null;
@@ -226,7 +230,7 @@ public partial class MainForm : Form
 
     private void trayToggleMenuItem_Click(object sender, EventArgs e)
     {
-        chkHotkeysEnabled.Checked = !chkHotkeysEnabled.Checked;
+        HotkeysEnabled = !HotkeysEnabled;
     }
 
     private void trayOpenMenuItem_Click(object sender, EventArgs e)
@@ -260,5 +264,15 @@ public partial class MainForm : Form
     {
         trayToggleMenuItem.Text = _settings.HotkeysEnabled ? "ホットキーを無効化" : "ホットキーを有効化";
         trayToggleMenuItem.Checked = _settings.HotkeysEnabled;
+    }
+
+    private void btnToggleHotkeys_Click(object sender, EventArgs e)
+    {
+        HotkeysEnabled = !HotkeysEnabled;
+    }
+
+    private void UpdateToggleButtonText()
+    {
+        btnToggleHotkeys.Text = HotkeysEnabled ? "停止" : "起動";
     }
 }
