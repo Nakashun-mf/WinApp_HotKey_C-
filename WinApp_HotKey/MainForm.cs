@@ -11,6 +11,7 @@ public partial class MainForm : Form
     private readonly HotkeyManager _hotkeyManager;
     private readonly HotkeyExecutionService _executionService = new();
     private AppSettings _settings = new();
+    private bool _isBindingList;
 
     public MainForm()
     {
@@ -48,12 +49,14 @@ public partial class MainForm : Form
 
     private void BindToUi()
     {
+        _isBindingList = true;
         chkHotkeysEnabled.Checked = _settings.HotkeysEnabled;
         listHotkeys.Items.Clear();
         foreach (var hk in _settings.Hotkeys)
         {
             listHotkeys.Items.Add(CreateListItem(hk));
         }
+        _isBindingList = false;
     }
 
     private ListViewItem CreateListItem(HotkeySetting hk)
@@ -63,6 +66,7 @@ public partial class MainForm : Form
         item.SubItems.Add(HotkeyFormatter.DescribeActions(hk));
         item.SubItems.Add(hk.Enabled ? "ON" : "OFF");
         item.Tag = hk;
+        item.Checked = hk.Enabled;
         return item;
     }
 
@@ -181,6 +185,16 @@ public partial class MainForm : Form
 
         lblStatus.Text = text;
         lblStatus.ForeColor = isError ? Color.Firebrick : Color.FromArgb(64, 64, 64);
+    }
+
+    private void listHotkeys_ItemChecked(object sender, ItemCheckedEventArgs e)
+    {
+        if (_isBindingList) return;
+        if (e.Item.Tag is not HotkeySetting hk) return;
+        hk.Enabled = e.Item.Checked;
+        e.Item.SubItems[3].Text = hk.Enabled ? "ON" : "OFF";
+        ApplyHotkeys();
+        SaveSettings();
     }
 
     private HotkeySetting CreateSampleHotkey()

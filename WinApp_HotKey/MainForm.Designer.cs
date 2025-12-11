@@ -71,6 +71,7 @@ partial class MainForm
         // 
         this.listHotkeys.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         this.listHotkeys.Columns.AddRange(new ColumnHeader[] { this.colName, this.colHotkey, this.colActions, this.colEnabled });
+        this.listHotkeys.CheckBoxes = true;
         this.listHotkeys.FullRowSelect = true;
         this.listHotkeys.HideSelection = false;
         this.listHotkeys.Location = new Point(16, 72);
@@ -80,6 +81,7 @@ partial class MainForm
         this.listHotkeys.TabIndex = 0;
         this.listHotkeys.UseCompatibleStateImageBehavior = false;
         this.listHotkeys.View = View.Details;
+        this.listHotkeys.ItemChecked += new ItemCheckedEventHandler(this.listHotkeys_ItemChecked);
         // 
         // colName
         // 
