@@ -129,12 +129,20 @@ public partial class MainForm : Form
         var selected = GetSelectedHotkey();
         if (selected is null) return;
 
+        // 編集ダイアログを開いたときに、一覧のチェック状態（有効/無効）が
+        // 意図せず変わらないよう、元の状態を保持しておく
+        var originalEnabled = selected.Enabled;
+
         var editor = new HotkeyEditorForm(selected);
         if (editor.ShowDialog(this) == DialogResult.OK && editor.Result is not null)
         {
             var index = _settings.Hotkeys.FindIndex(h => h.Id == selected.Id);
             if (index >= 0)
             {
+                // 編集時は一覧側の有効/無効状態を優先し、ダイアログ内での
+                // Enabled 変更は反映しないことで、ダブルクリック編集時に
+                // チェックが外れてしまう現象を防ぐ
+                editor.Result.Enabled = originalEnabled;
                 _settings.Hotkeys[index] = editor.Result;
             }
             BindToUi();
@@ -306,8 +314,19 @@ public partial class MainForm : Form
 
     private void UpdateSessionUi()
     {
+        // ホットキー有効中は設定の編集系操作をすべて無効化し、
+        // 停止中のみ編集できるようにする
+        var canEdit = !_settings.HotkeysEnabled;
+
         btnStart.Enabled = !_settings.HotkeysEnabled;
         btnStop.Enabled = _settings.HotkeysEnabled;
+
+        listHotkeys.Enabled = canEdit;
+        btnAdd.Enabled = canEdit;
+        btnEdit.Enabled = canEdit;
+        btnRemove.Enabled = canEdit;
+        btnSave.Enabled = canEdit;
+        btnReload.Enabled = canEdit;
     }
 
     private void UpdateTrayToggleText()
