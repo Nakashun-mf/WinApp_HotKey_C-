@@ -33,15 +33,9 @@ partial class ActionEditorForm
     private Label lblSendKeysHint = null!;
     private Label lblTextHint = null!;
     private Label lblDelay = null!;
-
-    protected override void Dispose(bool disposing)
-    {
-        if (disposing && (components != null))
-        {
-            components.Dispose();
-        }
-        base.Dispose(disposing);
-    }
+    private Button btnStartRecord = null!;
+    private Button btnStopRecord = null!;
+    private TextBox txtRecordedDisplay = null!;
 
     #region Windows Form Designer generated code
 
@@ -52,6 +46,9 @@ partial class ActionEditorForm
         this.pnlSendKeys = new Panel();
         this.lblSendKeysHint = new Label();
         this.txtSendKeys = new TextBox();
+        this.btnStartRecord = new Button();
+        this.btnStopRecord = new Button();
+        this.txtRecordedDisplay = new TextBox();
         this.pnlText = new Panel();
         this.lblTextHint = new Label();
         this.txtText = new TextBox();
@@ -98,22 +95,25 @@ partial class ActionEditorForm
         // pnlSendKeys
         // 
         this.pnlSendKeys.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        this.pnlSendKeys.Controls.Add(this.txtRecordedDisplay);
+        this.pnlSendKeys.Controls.Add(this.btnStopRecord);
+        this.pnlSendKeys.Controls.Add(this.btnStartRecord);
         this.pnlSendKeys.Controls.Add(this.lblSendKeysHint);
         this.pnlSendKeys.Controls.Add(this.txtSendKeys);
         this.pnlSendKeys.Location = new Point(24, 74);
         this.pnlSendKeys.Name = "pnlSendKeys";
-        this.pnlSendKeys.Size = new Size(360, 80);
+        this.pnlSendKeys.Size = new Size(360, 120);
         this.pnlSendKeys.TabIndex = 1;
         // 
         // lblSendKeysHint
         // 
         this.lblSendKeysHint.AutoSize = true;
         this.lblSendKeysHint.ForeColor = Color.DimGray;
-        this.lblSendKeysHint.Location = new Point(3, 46);
+        this.lblSendKeysHint.Location = new Point(3, 94);
         this.lblSendKeysHint.Name = "lblSendKeysHint";
-        this.lblSendKeysHint.Size = new Size(261, 15);
+        this.lblSendKeysHint.Size = new Size(320, 15);
         this.lblSendKeysHint.TabIndex = 1;
-        this.lblSendKeysHint.Text = "例: ^v (Ctrl+V) / ^{DOWN} (Ctrl+矢印下)";
+        this.lblSendKeysHint.Text = "例: ^v (Ctrl+V) / ^{DOWN} (Ctrl+矢印下)   記録中は全キー入力がこの画面に送られます。";
         // 
         // txtSendKeys
         // 
@@ -122,6 +122,36 @@ partial class ActionEditorForm
         this.txtSendKeys.PlaceholderText = "SendKeys 形式で入力";
         this.txtSendKeys.Size = new Size(340, 23);
         this.txtSendKeys.TabIndex = 0;
+        // 
+        // btnStartRecord
+        // 
+        this.btnStartRecord.Location = new Point(3, 50);
+        this.btnStartRecord.Name = "btnStartRecord";
+        this.btnStartRecord.Size = new Size(90, 27);
+        this.btnStartRecord.TabIndex = 2;
+        this.btnStartRecord.Text = "記録開始";
+        this.btnStartRecord.UseVisualStyleBackColor = true;
+        this.btnStartRecord.Click += new EventHandler(this.btnStartRecord_Click);
+        // 
+        // btnStopRecord
+        // 
+        this.btnStopRecord.Location = new Point(99, 50);
+        this.btnStopRecord.Name = "btnStopRecord";
+        this.btnStopRecord.Size = new Size(90, 27);
+        this.btnStopRecord.TabIndex = 3;
+        this.btnStopRecord.Text = "記録停止";
+        this.btnStopRecord.UseVisualStyleBackColor = true;
+        this.btnStopRecord.Click += new EventHandler(this.btnStopRecord_Click);
+        // 
+        // txtRecordedDisplay
+        // 
+        this.txtRecordedDisplay.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        this.txtRecordedDisplay.Location = new Point(195, 52);
+        this.txtRecordedDisplay.Name = "txtRecordedDisplay";
+        this.txtRecordedDisplay.ReadOnly = true;
+        this.txtRecordedDisplay.PlaceholderText = "記録したキー列 (例: Ctrl+Shift+S, Enter)";
+        this.txtRecordedDisplay.Size = new Size(148, 23);
+        this.txtRecordedDisplay.TabIndex = 4;
         // 
         // pnlText
         // 
@@ -254,7 +284,7 @@ partial class ActionEditorForm
         // 
         this.numSeqCurrent.Location = new Point(255, 22);
         this.numSeqCurrent.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
-        this.numSeqCurrent.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+        this.numSeqCurrent.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
         this.numSeqCurrent.Name = "numSeqCurrent";
         this.numSeqCurrent.Size = new Size(86, 23);
         this.numSeqCurrent.TabIndex = 2;
@@ -273,7 +303,7 @@ partial class ActionEditorForm
         // 
         this.numSeqStart.Location = new Point(51, 22);
         this.numSeqStart.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
-        this.numSeqStart.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+        this.numSeqStart.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
         this.numSeqStart.Name = "numSeqStart";
         this.numSeqStart.Size = new Size(100, 23);
         this.numSeqStart.TabIndex = 0;

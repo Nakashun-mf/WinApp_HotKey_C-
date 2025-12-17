@@ -19,6 +19,13 @@ public class HotkeyAction
     /// <summary>SendKeys 用のシーケンス（Ctrl+V なら ^v 等）</summary>
     public string? Sequence { get; set; }
 
+    /// <summary>
+    /// 人間向けのキー列表示（例: Ctrl+Shift+S, Enter）。
+    /// 記録機能などで生成され、一覧や編集画面の表示に使用される。
+    /// 未設定の場合は Sequence をフォールバックとして使用する。
+    /// </summary>
+    public string? DisplaySequence { get; set; }
+
     /// <summary>定型テキスト入力内容</summary>
     public string? Text { get; set; }
 

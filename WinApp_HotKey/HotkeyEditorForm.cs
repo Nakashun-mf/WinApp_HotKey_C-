@@ -19,7 +19,7 @@ public partial class HotkeyEditorForm : Form
 
     public HotkeyEditorForm(HotkeySetting source)
     {
-        _working = Clone(source);
+        _working = source.Clone();
         InitializeComponent();
         PopulateKeys();
         BindToForm();
@@ -62,23 +62,11 @@ public partial class HotkeyEditorForm : Form
         listActions.Items.Clear();
         foreach (var action in _working.Actions)
         {
-            var item = new ListViewItem(action.Type.ToString());
-            item.SubItems.Add(BuildActionDetail(action));
+            var item = new ListViewItem(HotkeyFormatter.DescribeActionType(action.Type));
+            item.SubItems.Add(HotkeyFormatter.DescribeAction(action));
             item.Tag = action;
             listActions.Items.Add(item);
         }
-    }
-
-    private static string BuildActionDetail(HotkeyAction action)
-    {
-        return action.Type switch
-        {
-            HotkeyActionType.SendKeys => action.Sequence ?? "",
-            HotkeyActionType.Text => action.Text ?? "",
-            HotkeyActionType.SequentialNumber => "連番入力",
-            HotkeyActionType.Delay => $"{action.DelayMs} ms",
-            _ => string.Empty
-        };
     }
 
     private void btnAddAction_Click(object sender, EventArgs e)
@@ -152,47 +140,6 @@ public partial class HotkeyEditorForm : Form
     {
         DialogResult = DialogResult.Cancel;
         Close();
-    }
-
-    private static HotkeySetting Clone(HotkeySetting source)
-    {
-        return new HotkeySetting
-        {
-            Id = source.Id,
-            Name = source.Name,
-            Key = source.Key,
-            ModAlt = source.ModAlt,
-            ModCtrl = source.ModCtrl,
-            ModShift = source.ModShift,
-            ModWin = source.ModWin,
-            Enabled = source.Enabled,
-            RequiresConfirmation = source.RequiresConfirmation,
-            LoopCount = source.LoopCount,
-            LoopDelayMs = source.LoopDelayMs,
-            Actions = source.Actions.Select(CloneAction).ToList()
-        };
-    }
-
-    private static HotkeyAction CloneAction(HotkeyAction action)
-    {
-        return new HotkeyAction
-        {
-            Type = action.Type,
-            Sequence = action.Sequence,
-            Text = action.Text,
-            DelayMs = action.DelayMs,
-            Sequential = action.Sequential is null
-                ? null
-                : new SequentialNumberOptions
-                {
-                    Start = action.Sequential.Start,
-                    Current = action.Sequential.Current,
-                    Step = action.Sequential.Step,
-                    PadWidth = action.Sequential.PadWidth,
-                    Prefix = action.Sequential.Prefix,
-                    Suffix = action.Sequential.Suffix
-                }
-        };
     }
 }
 

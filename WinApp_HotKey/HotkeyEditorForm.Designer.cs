@@ -83,7 +83,8 @@ partial class HotkeyEditorForm
         // chkCtrl
         // 
         this.chkCtrl.AutoSize = true;
-        this.chkCtrl.Location = new Point(24, 92);
+        // 「ホットキー」ラベルとの間隔をとるため少し下に配置
+        this.chkCtrl.Location = new Point(24, 104);
         this.chkCtrl.Name = "chkCtrl";
         this.chkCtrl.Size = new Size(50, 19);
         this.chkCtrl.TabIndex = 2;
@@ -93,7 +94,7 @@ partial class HotkeyEditorForm
         // chkAlt
         // 
         this.chkAlt.AutoSize = true;
-        this.chkAlt.Location = new Point(80, 92);
+        this.chkAlt.Location = new Point(80, 104);
         this.chkAlt.Name = "chkAlt";
         this.chkAlt.Size = new Size(43, 19);
         this.chkAlt.TabIndex = 3;
@@ -103,7 +104,7 @@ partial class HotkeyEditorForm
         // chkShift
         // 
         this.chkShift.AutoSize = true;
-        this.chkShift.Location = new Point(129, 92);
+        this.chkShift.Location = new Point(129, 104);
         this.chkShift.Name = "chkShift";
         this.chkShift.Size = new Size(54, 19);
         this.chkShift.TabIndex = 4;
@@ -113,7 +114,7 @@ partial class HotkeyEditorForm
         // chkWin
         // 
         this.chkWin.AutoSize = true;
-        this.chkWin.Location = new Point(189, 92);
+        this.chkWin.Location = new Point(189, 104);
         this.chkWin.Name = "chkWin";
         this.chkWin.Size = new Size(48, 19);
         this.chkWin.TabIndex = 5;
@@ -183,6 +184,7 @@ partial class HotkeyEditorForm
         this.listActions.TabIndex = 9;
         this.listActions.UseCompatibleStateImageBehavior = false;
         this.listActions.View = View.Details;
+        this.listActions.DoubleClick += new EventHandler(this.btnEditAction_Click);
         // 
         // colActionType
         // 
@@ -252,7 +254,8 @@ partial class HotkeyEditorForm
         // lblHotkey
         // 
         this.lblHotkey.AutoSize = true;
-        this.lblHotkey.Location = new Point(24, 74);
+        // 「有効にする」チェックボックスと修飾キーの中間くらいに配置
+        this.lblHotkey.Location = new Point(24, 84);
         this.lblHotkey.Name = "lblHotkey";
         this.lblHotkey.Size = new Size(57, 15);
         this.lblHotkey.TabIndex = 16;

@@ -17,7 +17,8 @@ partial class MainForm
     private Button btnRemove = null!;
     private Button btnSave = null!;
     private Button btnReload = null!;
-    private Button btnToggleHotkeys = null!;
+    private Button btnStart = null!;
+    private Button btnStop = null!;
     private Label lblStatus = null!;
     private NotifyIcon trayIcon = null!;
     private ContextMenuStrip trayMenu = null!;
@@ -52,6 +53,8 @@ partial class MainForm
         this.btnRemove = new Button();
         this.btnSave = new Button();
         this.btnReload = new Button();
+        this.btnStart = new Button();
+        this.btnStop = new Button();
         this.lblStatus = new Label();
         this.trayIcon = new NotifyIcon(this.components);
         this.trayMenu = new ContextMenuStrip(this.components);
@@ -81,6 +84,7 @@ partial class MainForm
         this.listHotkeys.UseCompatibleStateImageBehavior = false;
         this.listHotkeys.View = View.Details;
         this.listHotkeys.ItemChecked += new ItemCheckedEventHandler(this.listHotkeys_ItemChecked);
+        this.listHotkeys.DoubleClick += new EventHandler(this.listHotkeys_DoubleClick);
         // 
         // colName
         // 
@@ -152,21 +156,32 @@ partial class MainForm
         this.btnReload.Location = new Point(638, 404);
         this.btnReload.Name = "btnReload";
         this.btnReload.Size = new Size(98, 28);
-        this.btnReload.TabIndex = 6;
+        this.btnReload.TabIndex = 5;
         this.btnReload.Text = "再読込";
         this.btnReload.UseVisualStyleBackColor = true;
         this.btnReload.Click += new EventHandler(this.btnReload_Click);
         // 
-        // btnToggleHotkeys
+        // btnStart
         // 
-        this.btnToggleHotkeys.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-        this.btnToggleHotkeys.Location = new Point(436, 404);
-        this.btnToggleHotkeys.Name = "btnToggleHotkeys";
-        this.btnToggleHotkeys.Size = new Size(100, 28);
-        this.btnToggleHotkeys.TabIndex = 5;
-        this.btnToggleHotkeys.Text = "停止";
-        this.btnToggleHotkeys.UseVisualStyleBackColor = true;
-        this.btnToggleHotkeys.Click += new EventHandler(this.btnToggleHotkeys_Click);
+        this.btnStart.AutoSize = true;
+        this.btnStart.Location = new Point(16, 14);
+        this.btnStart.Name = "btnStart";
+        this.btnStart.Size = new Size(90, 27);
+        this.btnStart.TabIndex = 6;
+        this.btnStart.Text = "開始";
+        this.btnStart.UseVisualStyleBackColor = true;
+        this.btnStart.Click += new EventHandler(this.btnStart_Click);
+        // 
+        // btnStop
+        // 
+        this.btnStop.AutoSize = true;
+        this.btnStop.Location = new Point(112, 14);
+        this.btnStop.Name = "btnStop";
+        this.btnStop.Size = new Size(90, 27);
+        this.btnStop.TabIndex = 7;
+        this.btnStop.Text = "終了";
+        this.btnStop.UseVisualStyleBackColor = true;
+        this.btnStop.Click += new EventHandler(this.btnStop_Click);
         // 
         // lblStatus
         // 
@@ -229,6 +244,8 @@ partial class MainForm
         this.headerPanel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         this.headerPanel.BackColor = Color.FromArgb(245, 245, 245);
         this.headerPanel.Controls.Add(this.lblTitle);
+        this.headerPanel.Controls.Add(this.btnStop);
+        this.headerPanel.Controls.Add(this.btnStart);
         this.headerPanel.Location = new Point(0, 0);
         this.headerPanel.Name = "headerPanel";
         this.headerPanel.Size = new Size(752, 56);
@@ -254,7 +271,6 @@ partial class MainForm
         this.Controls.Add(this.headerPanel);
         this.Controls.Add(this.footerPanel);
         this.Controls.Add(this.btnReload);
-        this.Controls.Add(this.btnToggleHotkeys);
         this.Controls.Add(this.btnSave);
         this.Controls.Add(this.btnRemove);
         this.Controls.Add(this.btnEdit);

@@ -22,14 +22,7 @@ public static class HotkeyFormatter
         var parts = new List<string>();
         foreach (var action in setting.Actions)
         {
-            parts.Add(action.Type switch
-            {
-                HotkeyActionType.SendKeys => $"Keys:{action.Sequence}",
-                HotkeyActionType.Text => $"Text:{TrimPreview(action.Text)}",
-                HotkeyActionType.SequentialNumber => "Seq#",
-                HotkeyActionType.Delay => $"Delay:{action.DelayMs}ms",
-                _ => "Action"
-            });
+            parts.Add(DescribeAction(action));
         }
         var joined = string.Join(" → ", parts);
         if (setting.LoopCount > 1)
@@ -37,6 +30,30 @@ public static class HotkeyFormatter
             joined += $" ×{setting.LoopCount}";
         }
         return joined;
+    }
+
+    public static string DescribeActionType(HotkeyActionType type)
+    {
+        return type switch
+        {
+            HotkeyActionType.SendKeys => "キー送信 (SendKeys)",
+            HotkeyActionType.Text => "テキスト入力",
+            HotkeyActionType.SequentialNumber => "連番入力",
+            HotkeyActionType.Delay => "待機 (Delay)",
+            _ => type.ToString()
+        };
+    }
+
+    public static string DescribeAction(HotkeyAction action)
+    {
+        return action.Type switch
+        {
+            HotkeyActionType.SendKeys => action.DisplaySequence ?? action.Sequence ?? "",
+            HotkeyActionType.Text => TrimPreview(action.Text),
+            HotkeyActionType.SequentialNumber => "連番入力",
+            HotkeyActionType.Delay => $"{action.DelayMs} ms",
+            _ => string.Empty
+        };
     }
 
     private static string TrimPreview(string? text)
