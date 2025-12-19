@@ -48,7 +48,6 @@ public partial class HotkeyEditorForm : Form
         chkAlt.Checked = _working.ModAlt;
         chkShift.Checked = _working.ModShift;
         chkWin.Checked = _working.ModWin;
-        chkEnabled.Checked = _working.Enabled;
         chkConfirm.Checked = _working.RequiresConfirmation;
         numLoopCount.Value = Math.Max(1, _working.LoopCount);
         numLoopDelay.Value = Math.Max(0, _working.LoopDelayMs);
@@ -113,7 +112,6 @@ public partial class HotkeyEditorForm : Form
         _working.ModAlt = chkAlt.Checked;
         _working.ModShift = chkShift.Checked;
         _working.ModWin = chkWin.Checked;
-        _working.Enabled = chkEnabled.Checked;
         _working.RequiresConfirmation = chkConfirm.Checked;
         _working.LoopCount = (int)numLoopCount.Value;
         _working.LoopDelayMs = (int)numLoopDelay.Value;

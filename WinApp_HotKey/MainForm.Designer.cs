@@ -15,8 +15,6 @@ partial class MainForm
     private Button btnAdd = null!;
     private Button btnEdit = null!;
     private Button btnRemove = null!;
-    private Button btnSave = null!;
-    private Button btnReload = null!;
     private Button btnStart = null!;
     private Button btnStop = null!;
     private Label lblStatus = null!;
@@ -27,7 +25,12 @@ partial class MainForm
     private ToolStripMenuItem trayExitMenuItem = null!;
     private Panel footerPanel = null!;
     private Panel headerPanel = null!;
-    private Label lblTitle = null!;
+    private ContextMenuStrip listContextMenu = null!;
+    private ToolStripMenuItem contextAdd = null!;
+    private ToolStripMenuItem contextEdit = null!;
+    private ToolStripMenuItem contextDelete = null!;
+    private ToolStripMenuItem contextToggleEnable = null!;
+    private ToolStripMenuItem contextDuplicate = null!;
 
     protected override void Dispose(bool disposing)
     {
@@ -51,10 +54,17 @@ partial class MainForm
         this.btnAdd = new Button();
         this.btnEdit = new Button();
         this.btnRemove = new Button();
-        this.btnSave = new Button();
-        this.btnReload = new Button();
         this.btnStart = new Button();
         this.btnStop = new Button();
+        this.menuStrip1 = new MenuStrip();
+        this.menuFile = new ToolStripMenuItem();
+        this.menuSettings = new ToolStripMenuItem();
+        this.menuHelp = new ToolStripMenuItem();
+        this.menuImport = new ToolStripMenuItem();
+        this.menuExport = new ToolStripMenuItem();
+        this.menuExit = new ToolStripMenuItem();
+        this.menuHelpUsage = new ToolStripMenuItem();
+        this.menuHelpAbout = new ToolStripMenuItem();
         this.lblStatus = new Label();
         this.trayIcon = new NotifyIcon(this.components);
         this.trayMenu = new ContextMenuStrip(this.components);
@@ -63,10 +73,17 @@ partial class MainForm
         this.trayExitMenuItem = new ToolStripMenuItem();
         this.footerPanel = new Panel();
         this.headerPanel = new Panel();
-        this.lblTitle = new Label();
+        this.listContextMenu = new ContextMenuStrip(this.components);
+        this.contextAdd = new ToolStripMenuItem();
+        this.contextEdit = new ToolStripMenuItem();
+        this.contextDelete = new ToolStripMenuItem();
+        this.contextToggleEnable = new ToolStripMenuItem();
+        this.contextDuplicate = new ToolStripMenuItem();
         this.trayMenu.SuspendLayout();
+        this.listContextMenu.SuspendLayout();
         this.footerPanel.SuspendLayout();
         this.headerPanel.SuspendLayout();
+        this.menuStrip1.SuspendLayout();
         this.SuspendLayout();
         // 
         // listHotkeys
@@ -83,8 +100,15 @@ partial class MainForm
         this.listHotkeys.TabIndex = 0;
         this.listHotkeys.UseCompatibleStateImageBehavior = false;
         this.listHotkeys.View = View.Details;
+        this.listHotkeys.AllowDrop = true;
+        this.listHotkeys.ContextMenuStrip = this.listContextMenu;
         this.listHotkeys.ItemChecked += new ItemCheckedEventHandler(this.listHotkeys_ItemChecked);
         this.listHotkeys.DoubleClick += new EventHandler(this.listHotkeys_DoubleClick);
+        this.listHotkeys.MouseDown += new MouseEventHandler(this.listHotkeys_MouseDown);
+        this.listHotkeys.ItemDrag += new ItemDragEventHandler(this.listHotkeys_ItemDrag);
+        this.listHotkeys.DragEnter += new DragEventHandler(this.listHotkeys_DragEnter);
+        this.listHotkeys.DragOver += new DragEventHandler(this.listHotkeys_DragOver);
+        this.listHotkeys.DragDrop += new DragEventHandler(this.listHotkeys_DragDrop);
         // 
         // colName
         // 
@@ -138,50 +162,6 @@ partial class MainForm
         this.btnRemove.Text = "削除";
         this.btnRemove.UseVisualStyleBackColor = true;
         this.btnRemove.Click += new EventHandler(this.btnRemove_Click);
-        // 
-        // btnSave
-        // 
-        this.btnSave.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-        this.btnSave.Location = new Point(542, 404);
-        this.btnSave.Name = "btnSave";
-        this.btnSave.Size = new Size(90, 28);
-        this.btnSave.TabIndex = 4;
-        this.btnSave.Text = "保存";
-        this.btnSave.UseVisualStyleBackColor = true;
-        this.btnSave.Click += new EventHandler(this.btnSave_Click);
-        // 
-        // btnReload
-        // 
-        this.btnReload.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-        this.btnReload.Location = new Point(638, 404);
-        this.btnReload.Name = "btnReload";
-        this.btnReload.Size = new Size(98, 28);
-        this.btnReload.TabIndex = 5;
-        this.btnReload.Text = "再読込";
-        this.btnReload.UseVisualStyleBackColor = true;
-        this.btnReload.Click += new EventHandler(this.btnReload_Click);
-        // 
-        // btnStart
-        // 
-        this.btnStart.AutoSize = true;
-        this.btnStart.Location = new Point(16, 14);
-        this.btnStart.Name = "btnStart";
-        this.btnStart.Size = new Size(90, 27);
-        this.btnStart.TabIndex = 6;
-        this.btnStart.Text = "開始";
-        this.btnStart.UseVisualStyleBackColor = true;
-        this.btnStart.Click += new EventHandler(this.btnStart_Click);
-        // 
-        // btnStop
-        // 
-        this.btnStop.AutoSize = true;
-        this.btnStop.Location = new Point(112, 14);
-        this.btnStop.Name = "btnStop";
-        this.btnStop.Size = new Size(90, 27);
-        this.btnStop.TabIndex = 7;
-        this.btnStop.Text = "終了";
-        this.btnStop.UseVisualStyleBackColor = true;
-        this.btnStop.Click += new EventHandler(this.btnStop_Click);
         // 
         // lblStatus
         // 
@@ -243,24 +223,151 @@ partial class MainForm
         // 
         this.headerPanel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         this.headerPanel.BackColor = Color.FromArgb(245, 245, 245);
-        this.headerPanel.Controls.Add(this.lblTitle);
-        this.headerPanel.Controls.Add(this.btnStop);
-        this.headerPanel.Controls.Add(this.btnStart);
-        this.headerPanel.Location = new Point(0, 0);
+        this.headerPanel.Location = new Point(0, 24);
         this.headerPanel.Name = "headerPanel";
-        this.headerPanel.Size = new Size(752, 56);
+        this.headerPanel.Size = new Size(752, 40);
         this.headerPanel.TabIndex = 9;
         // 
-        // lblTitle
+        // btnStart
         // 
-        this.lblTitle.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        this.lblTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point);
-        this.lblTitle.Location = new Point(580, 16);
-        this.lblTitle.Name = "lblTitle";
-        this.lblTitle.Size = new Size(140, 23);
-        this.lblTitle.TabIndex = 7;
-        this.lblTitle.Text = "HotKey Manager";
-        this.lblTitle.TextAlign = ContentAlignment.MiddleRight;
+        this.btnStart.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        this.btnStart.AutoSize = true;
+        this.btnStart.Location = new Point(542, 404);
+        this.btnStart.Name = "btnStart";
+        this.btnStart.Size = new Size(90, 27);
+        this.btnStart.TabIndex = 4;
+        this.btnStart.Text = "開始";
+        this.btnStart.UseVisualStyleBackColor = true;
+        this.btnStart.Click += new EventHandler(this.btnStart_Click);
+        // 
+        // btnStop
+        // 
+        this.btnStop.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        this.btnStop.AutoSize = true;
+        this.btnStop.Location = new Point(638, 404);
+        this.btnStop.Name = "btnStop";
+        this.btnStop.Size = new Size(90, 27);
+        this.btnStop.TabIndex = 5;
+        this.btnStop.Text = "終了";
+        this.btnStop.UseVisualStyleBackColor = true;
+        this.btnStop.Click += new EventHandler(this.btnStop_Click);
+        // 
+        // listContextMenu
+        // 
+        this.listContextMenu.Items.AddRange(new ToolStripItem[] {
+            this.contextAdd,
+            this.contextEdit,
+            this.contextDelete,
+            this.contextToggleEnable,
+            this.contextDuplicate});
+        this.listContextMenu.Name = "listContextMenu";
+        this.listContextMenu.Size = new Size(181, 114);
+        this.listContextMenu.Opening += new CancelEventHandler(this.listContextMenu_Opening);
+        // 
+        // contextAdd
+        // 
+        this.contextAdd.Name = "contextAdd";
+        this.contextAdd.Size = new Size(180, 22);
+        this.contextAdd.Text = "新規追加(&A)";
+        this.contextAdd.Click += new EventHandler(this.contextAdd_Click);
+        // 
+        // contextEdit
+        // 
+        this.contextEdit.Name = "contextEdit";
+        this.contextEdit.Size = new Size(180, 22);
+        this.contextEdit.Text = "編集(&E)";
+        this.contextEdit.Click += new EventHandler(this.contextEdit_Click);
+        // 
+        // contextDelete
+        // 
+        this.contextDelete.Name = "contextDelete";
+        this.contextDelete.Size = new Size(180, 22);
+        this.contextDelete.Text = "削除(&D)";
+        this.contextDelete.Click += new EventHandler(this.contextDelete_Click);
+        // 
+        // contextToggleEnable
+        // 
+        this.contextToggleEnable.Name = "contextToggleEnable";
+        this.contextToggleEnable.Size = new Size(180, 22);
+        this.contextToggleEnable.Text = "有効/無効切り替え(&T)";
+        this.contextToggleEnable.Click += new EventHandler(this.contextToggleEnable_Click);
+        // 
+        // contextDuplicate
+        // 
+        this.contextDuplicate.Name = "contextDuplicate";
+        this.contextDuplicate.Size = new Size(180, 22);
+        this.contextDuplicate.Text = "複製(&C)";
+        this.contextDuplicate.Click += new EventHandler(this.contextDuplicate_Click);
+        // 
+        // menuStrip1
+        // 
+        this.menuStrip1.Items.AddRange(new ToolStripItem[] { this.menuFile, this.menuSettings, this.menuHelp });
+        this.menuStrip1.Location = new Point(0, 0);
+        this.menuStrip1.Name = "menuStrip1";
+        this.menuStrip1.Size = new Size(752, 24);
+        this.menuStrip1.TabIndex = 10;
+        this.menuStrip1.Text = "menuStrip1";
+        // 
+        // menuFile
+        // 
+        this.menuFile.DropDownItems.AddRange(new ToolStripItem[] {
+            this.menuImport,
+            this.menuExport,
+            new ToolStripSeparator(),
+            this.menuExit});
+        this.menuFile.Name = "menuFile";
+        this.menuFile.Size = new Size(66, 20);
+        this.menuFile.Text = "ファイル(&F)";
+        // 
+        // menuSettings
+        // 
+        this.menuSettings.Name = "menuSettings";
+        this.menuSettings.Size = new Size(59, 20);
+        this.menuSettings.Text = "設定(&S)";
+        // 
+        // menuHelp
+        // 
+        this.menuHelp.DropDownItems.AddRange(new ToolStripItem[] {
+            this.menuHelpUsage,
+            this.menuHelpAbout});
+        this.menuHelp.Name = "menuHelp";
+        this.menuHelp.Size = new Size(63, 20);
+        this.menuHelp.Text = "ヘルプ(&H)";
+        // 
+        // menuImport
+        // 
+        this.menuImport.Name = "menuImport";
+        this.menuImport.Size = new Size(158, 22);
+        this.menuImport.Text = "インポート(&I)...";
+        this.menuImport.Click += new EventHandler(this.menuImport_Click);
+        // 
+        // menuExport
+        // 
+        this.menuExport.Name = "menuExport";
+        this.menuExport.Size = new Size(158, 22);
+        this.menuExport.Text = "エクスポート(&E)...";
+        this.menuExport.Click += new EventHandler(this.menuExport_Click);
+        // 
+        // menuExit
+        // 
+        this.menuExit.Name = "menuExit";
+        this.menuExit.Size = new Size(158, 22);
+        this.menuExit.Text = "終了(&X)";
+        this.menuExit.Click += new EventHandler(this.menuExit_Click);
+        // 
+        // menuHelpUsage
+        // 
+        this.menuHelpUsage.Name = "menuHelpUsage";
+        this.menuHelpUsage.Size = new Size(180, 22);
+        this.menuHelpUsage.Text = "使い方(&U)";
+        this.menuHelpUsage.Click += new EventHandler(this.menuHelpUsage_Click);
+        // 
+        // menuHelpAbout
+        // 
+        this.menuHelpAbout.Name = "menuHelpAbout";
+        this.menuHelpAbout.Size = new Size(180, 22);
+        this.menuHelpAbout.Text = "バージョン情報(&A)";
+        this.menuHelpAbout.Click += new EventHandler(this.menuHelpAbout_Click);
         // 
         // MainForm
         // 
@@ -268,29 +375,44 @@ partial class MainForm
         this.AutoScaleMode = AutoScaleMode.Font;
         this.BackColor = Color.White;
         this.ClientSize = new Size(752, 484);
+        this.Controls.Add(this.menuStrip1);
         this.Controls.Add(this.headerPanel);
         this.Controls.Add(this.footerPanel);
-        this.Controls.Add(this.btnReload);
-        this.Controls.Add(this.btnSave);
+        this.Controls.Add(this.btnStop);
+        this.Controls.Add(this.btnStart);
         this.Controls.Add(this.btnRemove);
         this.Controls.Add(this.btnEdit);
         this.Controls.Add(this.btnAdd);
         this.Controls.Add(this.listHotkeys);
         this.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
         this.MinimumSize = new Size(660, 360);
+        this.MainMenuStrip = this.menuStrip1;
         this.Name = "MainForm";
         this.StartPosition = FormStartPosition.CenterScreen;
         this.Text = "HotKey";
         this.Resize += new EventHandler(this.MainForm_Resize);
         this.FormClosing += new FormClosingEventHandler(this.MainForm_FormClosing);
         this.trayMenu.ResumeLayout(false);
+        this.listContextMenu.ResumeLayout(false);
         this.footerPanel.ResumeLayout(false);
         this.footerPanel.PerformLayout();
         this.headerPanel.ResumeLayout(false);
-        this.headerPanel.PerformLayout();
+        this.menuStrip1.ResumeLayout(false);
+        this.menuStrip1.PerformLayout();
         this.ResumeLayout(false);
+        this.PerformLayout();
 
     }
 
     #endregion
+
+    private MenuStrip menuStrip1 = null!;
+    private ToolStripMenuItem menuFile = null!;
+    private ToolStripMenuItem menuSettings = null!;
+    private ToolStripMenuItem menuHelp = null!;
+    private ToolStripMenuItem menuImport = null!;
+    private ToolStripMenuItem menuExport = null!;
+    private ToolStripMenuItem menuExit = null!;
+    private ToolStripMenuItem menuHelpUsage = null!;
+    private ToolStripMenuItem menuHelpAbout = null!;
 }
