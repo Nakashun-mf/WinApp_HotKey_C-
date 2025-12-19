@@ -1,1 +1,10 @@
-null参照警告を修正：イベントハンドラーのsenderパラメーターをnull許容型に変更
+リファクタリング: 長いメソッドの分割と重複コードの共通化
+
+- HotkeyConflictCheckerクラスを追加（競合チェックと警告表示の共通化）
+- HotkeyDuplicateCheckerクラスを追加（重複チェックと警告表示の共通化）
+- MainForm.csの長いメソッドを分割
+  - listHotkeys_ItemChecked: 118行 → 複数の小さなメソッドに分割
+  - contextToggleEnable_Click: 220行 → 複数の小さなメソッドに分割
+- UI更新処理の共通化（UpdateHotkeyItemUi, DisableHotkeyInUi）
+- HotkeyEditorForm.csも新しいヘルパークラスを使用するように変更
+- コードの可読性と保守性を向上

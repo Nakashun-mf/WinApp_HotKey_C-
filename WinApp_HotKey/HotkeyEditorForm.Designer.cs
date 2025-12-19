@@ -29,6 +29,15 @@ partial class HotkeyEditorForm
     private Label lblLoopDelay = null!;
     private Label lblActions = null!;
     private Label lblName = null!;
+    private ContextMenuStrip actionContextMenu = null!;
+    private ToolStripMenuItem contextAddAction = null!;
+    private ToolStripMenuItem contextEditAction = null!;
+    private ToolStripMenuItem contextDeleteAction = null!;
+    private ToolStripMenuItem contextDuplicateAction = null!;
+    private ToolStripSeparator contextSeparator1 = null!;
+    private ToolStripMenuItem contextMoveUp = null!;
+    private ToolStripMenuItem contextMoveDown = null!;
+    private Panel actionDragIndicatorPanel = null!;
 
     protected override void Dispose(bool disposing)
     {
@@ -66,6 +75,17 @@ partial class HotkeyEditorForm
         this.lblLoopDelay = new Label();
         this.lblActions = new Label();
         this.lblName = new Label();
+        this.actionContextMenu = new ContextMenuStrip(this.components);
+        this.contextAddAction = new ToolStripMenuItem();
+        this.contextEditAction = new ToolStripMenuItem();
+        this.contextDeleteAction = new ToolStripMenuItem();
+        this.contextDuplicateAction = new ToolStripMenuItem();
+        this.contextSeparator1 = new ToolStripSeparator();
+        this.contextMoveUp = new ToolStripMenuItem();
+        this.contextMoveDown = new ToolStripMenuItem();
+        this.actionDragIndicatorPanel = new TransparentPanel();
+        this.actionContextMenu.SuspendLayout();
+        this.actionDragIndicatorPanel.SuspendLayout();
         ((ISupportInitialize)this.numLoopCount).BeginInit();
         ((ISupportInitialize)this.numLoopDelay).BeginInit();
         this.SuspendLayout();
@@ -164,13 +184,89 @@ partial class HotkeyEditorForm
         this.listActions.FullRowSelect = true;
         this.listActions.HideSelection = false;
         this.listActions.Location = new Point(24, 180);
-        this.listActions.MultiSelect = false;
+        this.listActions.MultiSelect = true;
+        this.listActions.AllowDrop = true;
         this.listActions.Name = "listActions";
         this.listActions.Size = new Size(360, 160);
         this.listActions.TabIndex = 9;
         this.listActions.UseCompatibleStateImageBehavior = false;
         this.listActions.View = View.Details;
+        this.listActions.ContextMenuStrip = this.actionContextMenu;
         this.listActions.DoubleClick += new EventHandler(this.btnEditAction_Click);
+        this.listActions.ItemDrag += new ItemDragEventHandler(this.listActions_ItemDrag);
+        this.listActions.DragEnter += new DragEventHandler(this.listActions_DragEnter);
+        this.listActions.DragOver += new DragEventHandler(this.listActions_DragOver);
+        this.listActions.DragDrop += new DragEventHandler(this.listActions_DragDrop);
+        this.listActions.DragLeave += new EventHandler(this.listActions_DragLeave);
+        this.listActions.SelectedIndexChanged += new EventHandler(this.listActions_SelectedIndexChanged);
+        // 
+        // actionDragIndicatorPanel
+        // 
+        this.actionDragIndicatorPanel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        this.actionDragIndicatorPanel.BackColor = Color.Transparent;
+        this.actionDragIndicatorPanel.Location = new Point(24, 180);
+        this.actionDragIndicatorPanel.Name = "actionDragIndicatorPanel";
+        this.actionDragIndicatorPanel.Size = new Size(360, 160);
+        this.actionDragIndicatorPanel.TabIndex = 21;
+        this.actionDragIndicatorPanel.Visible = false;
+        this.actionDragIndicatorPanel.Paint += new PaintEventHandler(this.actionDragIndicatorPanel_Paint);
+        // 
+        // actionContextMenu
+        // 
+        this.actionContextMenu.Items.AddRange(new ToolStripItem[] {
+            this.contextAddAction,
+            this.contextEditAction,
+            this.contextDeleteAction,
+            new ToolStripSeparator(),
+            this.contextDuplicateAction,
+            this.contextSeparator1,
+            this.contextMoveUp,
+            this.contextMoveDown});
+        this.actionContextMenu.Name = "actionContextMenu";
+        this.actionContextMenu.Size = new Size(181, 164);
+        this.actionContextMenu.Opening += new CancelEventHandler(this.actionContextMenu_Opening);
+        // 
+        // contextAddAction
+        // 
+        this.contextAddAction.Name = "contextAddAction";
+        this.contextAddAction.Size = new Size(180, 22);
+        this.contextAddAction.Text = "新規追加(&A)";
+        this.contextAddAction.Click += new EventHandler(this.contextAddAction_Click);
+        // 
+        // contextEditAction
+        // 
+        this.contextEditAction.Name = "contextEditAction";
+        this.contextEditAction.Size = new Size(180, 22);
+        this.contextEditAction.Text = "編集(&E)";
+        this.contextEditAction.Click += new EventHandler(this.contextEditAction_Click);
+        // 
+        // contextDeleteAction
+        // 
+        this.contextDeleteAction.Name = "contextDeleteAction";
+        this.contextDeleteAction.Size = new Size(180, 22);
+        this.contextDeleteAction.Text = "削除(&D)";
+        this.contextDeleteAction.Click += new EventHandler(this.contextDeleteAction_Click);
+        // 
+        // contextDuplicateAction
+        // 
+        this.contextDuplicateAction.Name = "contextDuplicateAction";
+        this.contextDuplicateAction.Size = new Size(180, 22);
+        this.contextDuplicateAction.Text = "複製(&C)";
+        this.contextDuplicateAction.Click += new EventHandler(this.contextDuplicateAction_Click);
+        // 
+        // contextMoveUp
+        // 
+        this.contextMoveUp.Name = "contextMoveUp";
+        this.contextMoveUp.Size = new Size(180, 22);
+        this.contextMoveUp.Text = "上へ移動(&U)";
+        this.contextMoveUp.Click += new EventHandler(this.contextMoveUp_Click);
+        // 
+        // contextMoveDown
+        // 
+        this.contextMoveDown.Name = "contextMoveDown";
+        this.contextMoveDown.Size = new Size(180, 22);
+        this.contextMoveDown.Text = "下へ移動(&D)";
+        this.contextMoveDown.Click += new EventHandler(this.contextMoveDown_Click);
         // 
         // colActionType
         // 
@@ -298,6 +394,7 @@ partial class HotkeyEditorForm
         this.Controls.Add(this.btnRemoveAction);
         this.Controls.Add(this.btnEditAction);
         this.Controls.Add(this.btnAddAction);
+        this.Controls.Add(this.actionDragIndicatorPanel);
         this.Controls.Add(this.listActions);
         this.Controls.Add(this.numLoopDelay);
         this.Controls.Add(this.numLoopCount);
@@ -314,6 +411,8 @@ partial class HotkeyEditorForm
         this.Name = "HotkeyEditorForm";
         this.StartPosition = FormStartPosition.CenterParent;
         this.Text = "ホットキー編集";
+        this.actionContextMenu.ResumeLayout(false);
+        this.actionDragIndicatorPanel.ResumeLayout(false);
         ((ISupportInitialize)this.numLoopCount).EndInit();
         ((ISupportInitialize)this.numLoopDelay).EndInit();
         this.ResumeLayout(false);

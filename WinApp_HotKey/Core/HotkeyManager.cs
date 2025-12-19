@@ -85,6 +85,42 @@ public class HotkeyManager : IDisposable
         return mod;
     }
 
+    /// <summary>
+    /// Windows APIレベルでの競合をチェックします
+    /// </summary>
+    public bool CheckSystemConflict(HotkeySetting setting)
+    {
+        if (setting.Key == Keys.None)
+        {
+            return false;
+        }
+
+        var modifiers = BuildModifiers(setting);
+        // 一時的なIDとして負の値を使用（実際の登録IDと競合しないように）
+        const int tempId = -9999;
+        
+        // 一時的に登録を試みる
+        var success = RegisterHotKey(_window.Handle, tempId, modifiers, (uint)setting.Key);
+        
+        if (success)
+        {
+            // 成功した場合は即座に解除
+            UnregisterHotKey(_window.Handle, tempId);
+            return false; // 競合なし
+        }
+        
+        // 失敗した場合は競合あり
+        return true;
+    }
+
+    /// <summary>
+    /// 定義済みアプリショートカットとの競合をチェックします
+    /// </summary>
+    public static List<CommonAppShortcuts.AppShortcut> CheckCommonAppShortcuts(HotkeySetting setting)
+    {
+        return CommonAppShortcuts.FindConflicts(setting);
+    }
+
     public void Dispose()
     {
         if (_disposed) return;

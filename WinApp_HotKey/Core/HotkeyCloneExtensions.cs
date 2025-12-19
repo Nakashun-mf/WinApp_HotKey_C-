@@ -52,6 +52,18 @@ public static class HotkeyCloneExtensions
             Actions = source.Actions.Select(a => a.Clone()).ToList()
         };
     }
+
+    /// <summary>
+    /// 2つのホットキー設定が同じキー組み合わせ（Key + 修飾キー）を持つかどうかを判定します。
+    /// </summary>
+    public static bool HasSameKeyCombination(this HotkeySetting a, HotkeySetting b)
+    {
+        return a.Key == b.Key &&
+               a.ModCtrl == b.ModCtrl &&
+               a.ModAlt == b.ModAlt &&
+               a.ModShift == b.ModShift &&
+               a.ModWin == b.ModWin;
+    }
 }
 
 

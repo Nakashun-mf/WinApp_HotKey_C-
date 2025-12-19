@@ -31,6 +31,7 @@ partial class MainForm
     private ToolStripMenuItem contextDelete = null!;
     private ToolStripMenuItem contextToggleEnable = null!;
     private ToolStripMenuItem contextDuplicate = null!;
+    private Panel dragIndicatorPanel = null!;
 
     protected override void Dispose(bool disposing)
     {
@@ -79,10 +80,12 @@ partial class MainForm
         this.contextDelete = new ToolStripMenuItem();
         this.contextToggleEnable = new ToolStripMenuItem();
         this.contextDuplicate = new ToolStripMenuItem();
+        this.dragIndicatorPanel = new TransparentPanel();
         this.trayMenu.SuspendLayout();
         this.listContextMenu.SuspendLayout();
         this.footerPanel.SuspendLayout();
         this.headerPanel.SuspendLayout();
+        this.dragIndicatorPanel.SuspendLayout();
         this.menuStrip1.SuspendLayout();
         this.SuspendLayout();
         // 
@@ -94,7 +97,7 @@ partial class MainForm
         this.listHotkeys.FullRowSelect = true;
         this.listHotkeys.HideSelection = false;
         this.listHotkeys.Location = new Point(16, 72);
-        this.listHotkeys.MultiSelect = false;
+        this.listHotkeys.MultiSelect = true;
         this.listHotkeys.Name = "listHotkeys";
         this.listHotkeys.Size = new Size(720, 320);
         this.listHotkeys.TabIndex = 0;
@@ -109,6 +112,19 @@ partial class MainForm
         this.listHotkeys.DragEnter += new DragEventHandler(this.listHotkeys_DragEnter);
         this.listHotkeys.DragOver += new DragEventHandler(this.listHotkeys_DragOver);
         this.listHotkeys.DragDrop += new DragEventHandler(this.listHotkeys_DragDrop);
+        this.listHotkeys.DragLeave += new EventHandler(this.listHotkeys_DragLeave);
+        this.listHotkeys.SelectedIndexChanged += new EventHandler(this.listHotkeys_SelectedIndexChanged);
+        // 
+        // dragIndicatorPanel
+        // 
+        this.dragIndicatorPanel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        this.dragIndicatorPanel.BackColor = Color.Transparent;
+        this.dragIndicatorPanel.Location = new Point(16, 72);
+        this.dragIndicatorPanel.Name = "dragIndicatorPanel";
+        this.dragIndicatorPanel.Size = new Size(720, 320);
+        this.dragIndicatorPanel.TabIndex = 11;
+        this.dragIndicatorPanel.Visible = false;
+        this.dragIndicatorPanel.Paint += new PaintEventHandler(this.dragIndicatorPanel_Paint);
         // 
         // colName
         // 
@@ -384,6 +400,7 @@ partial class MainForm
         this.Controls.Add(this.btnEdit);
         this.Controls.Add(this.btnAdd);
         this.Controls.Add(this.listHotkeys);
+        this.Controls.Add(this.dragIndicatorPanel);
         this.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
         this.MinimumSize = new Size(660, 360);
         this.MainMenuStrip = this.menuStrip1;
@@ -397,6 +414,7 @@ partial class MainForm
         this.footerPanel.ResumeLayout(false);
         this.footerPanel.PerformLayout();
         this.headerPanel.ResumeLayout(false);
+        this.dragIndicatorPanel.ResumeLayout(false);
         this.menuStrip1.ResumeLayout(false);
         this.menuStrip1.PerformLayout();
         this.ResumeLayout(false);
